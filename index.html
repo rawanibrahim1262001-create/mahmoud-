@@ -75,9 +75,12 @@ figcaption{font:30px 'Gamja Flower',cursive;padding-top:6px}
 </div>
 </section>
 
-<audio id="voice" src="./voice.mp3" preload="auto"></audio>
-
 <script>
+<script>
+<audio id="bgMusic" loop preload="auto">
+  <source src="./music.mp3" type="audio/mpeg">
+</audio>
+
 <script>
 const env = document.getElementById('env');
 const music = document.getElementById('bgMusic');
@@ -89,7 +92,7 @@ function toggle() {
 
   if (isOpening) {
     music.play().catch(error => {
-      console.log("Audio playback failed:", error);
+      console.log("Audio error:", error);
     });
   }
 }
@@ -102,20 +105,18 @@ env.onkeydown = e => {
     toggle();
   }
 };
-</script>
+
 const icons = ['❤️','⭐','❄️','🎀','💋'];
 
 for (let i = 0; i < 22; i++) {
   const s = document.createElement('span');
   s.className = 'f';
   s.textContent = icons[i % icons.length];
-  s.style.cssText = `left:${Math.random()*96}vw;font-size:${12+Math.random()*14}px;top:${Math.random()*95}vh`;
+  s.style.cssText =
+    `left:${Math.random()*96}vw;font-size:${12+Math.random()*14}px;top:${Math.random()*95}vh`;
   document.body.appendChild(s);
 }
 </script>
-<audio id="bgMusic" loop>
-  <source src="music.mp3.mp3" type="audio/mpeg">
-</audio>
 </body>
 </html>
 
