@@ -78,15 +78,21 @@ figcaption{font:30px 'Gamja Flower',cursive;padding-top:6px}
 <audio id="voice" src="./voice.mp3" preload="auto"></audio>
 
 <script>
+<script>
 const env = document.getElementById('env');
+const music = document.getElementById('bgMusic');
 
-const toggle = () => {
+function toggle() {
+  const isOpening = !env.classList.contains('open');
+
   env.classList.toggle('open');
 
-  if (env.classList.contains('open')) {
-    document.getElementById('voice').play().catch(() => {});
+  if (isOpening) {
+    music.play().catch(error => {
+      console.log("Audio playback failed:", error);
+    });
   }
-};
+}
 
 env.onclick = toggle;
 
@@ -96,7 +102,7 @@ env.onkeydown = e => {
     toggle();
   }
 };
-
+</script>
 const icons = ['❤️','⭐','❄️','🎀','💋'];
 
 for (let i = 0; i < 22; i++) {
@@ -107,6 +113,9 @@ for (let i = 0; i < 22; i++) {
   document.body.appendChild(s);
 }
 </script>
+<audio id="bgMusic" loop>
+  <source src="music.mp3.mp3" type="audio/mpeg">
+</audio>
 </body>
 </html>
 
