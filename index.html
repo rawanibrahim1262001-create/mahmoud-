@@ -45,49 +45,6 @@ figcaption{font:30px 'Gamja Flower',cursive;padding-top:6px}
 </style>
 </head>
 
-<audio id="voice" preload="auto">
-  <source src="voice.mp3" type="audio/mpeg">
-</audio>
-
-<button id="voiceButton" style="
-  display:none;
-  position:fixed;
-  bottom:25px;
-  left:50%;
-  transform:translateX(-50%);
-  z-index:9999;
-  padding:14px 25px;
-  border:0;
-  border-radius:30px;
-  background:#d98b78;
-  color:white;
-  font-size:16px;
-  cursor:pointer;">
-  دوس كده يا مودي ❤️
-</button>
-
-<script>
-const voice = document.getElementById("voice");
-const voiceButton = document.getElementById("voiceButton");
-
-window.addEventListener("load", async () => {
-  try {
-    await voice.play();
-  } catch (error) {
-    voiceButton.style.display = "block";
-  }
-});
-
-voiceButton.addEventListener("click", async () => {
-  try {
-    await voice.play();
-    voiceButton.style.display = "none";
-  } catch (error) {
-    voiceButton.style.display = "block";
-  }
-});
-</script>
-
 <body>
 <div class="hero">
 <main class="card">
@@ -130,6 +87,20 @@ for(let i=0;i<22;i++){
   s.style.cssText=`left:${Math.random()*96}vw;font-size:${12+Math.random()*14}px;top:${Math.random()*95}vh`;
   document.body.appendChild(s);
 }
+</script>
+
+<audio id="voice" src="./music.mp3" preload="auto"></audio>
+
+<script>
+window.addEventListener("load", function () {
+    const audio = document.getElementById("voice");
+
+    audio.play().catch(function () {
+        document.addEventListener("click", function playAudio() {
+            audio.play();
+        }, { once: true });
+    });
+});
 </script>
 </body>
 </html>
