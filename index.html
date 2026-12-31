@@ -41,7 +41,6 @@ figcaption{font:30px 'Gamja Flower',cursive;padding-top:6px}
 @media(max-width:820px){.grid figure{width:calc((100% - 18px)/2)}}
 @media(max-width:680px){.card{grid-template-columns:1fr}.env{aspect-ratio:1}}
 @media(prefers-reduced-motion:reduce){.f{display:none}*{transition:none!important}}
-@media (max-width: 680px) {
 </style>
 </head>
 <body>
@@ -85,17 +84,7 @@ for(let i=0;i<22;i++){
   s.className='f';s.textContent=icons[i%icons.length];
   s.style.cssText=`left:${Math.random()*96}vw;font-size:${12+Math.random()*14}px;top:${Math.random()*95}vh`;
   document.body.appendChild(s);
-}
 </script>
-window.addEventListener("load", function () {
-    const audio = document.getElementById("voice");
-
-    audio.play().catch(function () {
-        document.addEventListener("click", function playAudio() {
-            audio.play();
-        }, { once: true });
-    });
-});
 </script>
 </body>
 </html>
